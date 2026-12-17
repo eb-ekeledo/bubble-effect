@@ -1,0 +1,70 @@
+{
+  "name": "bubble-lens",
+  "version": "0.1.0",
+  "description": "A soap-bubble screen transition for any HTML. Tap a button and the next screen grows out of it in a bubble, then lands flat. Also a hover lens that reads the small print. No canvas, no WebGL, no dependencies.",
+  "license": "MIT",
+  "author": "Ebere Ekeledo",
+  "type": "module",
+  "main": "./bubble-lens.js",
+  "module": "./bubble-lens.js",
+  "types": "./bubble-lens.d.ts",
+  "exports": {
+    ".": {
+      "types": "./bubble-lens.d.ts",
+      "default": "./bubble-lens.js"
+    },
+    "./react": {
+      "types": "./react.d.ts",
+      "default": "./react.js"
+    }
+  },
+  "files": [
+    "bubble-lens.js",
+    "bubble-lens.d.ts",
+    "react.js",
+    "react.d.ts",
+    "BubbleLens.d.ts",
+    "BubbleLens.jsx",
+    "README.md",
+    "PROMPT.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "transition",
+    "screen transition",
+    "page transition",
+    "bubble",
+    "lens",
+    "magnifier",
+    "refraction",
+    "svg filter",
+    "animation",
+    "react",
+    "ui effect"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepublishOnly": "node build.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eb-ekeledo/bubble-effect.git"
+  },
+  "homepage": "https://www.ebere.design/freebies/bubble-lens/"
+}
