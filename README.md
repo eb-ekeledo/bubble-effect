@@ -137,3 +137,5 @@ Built and filmed in Chromium. SVG filters on HTML also work in Safari and Firefo
 ## Credits
 
 Made by Ebere Ekeledo. The paintings in the demos were made for them. MIT licensed.
+
+Inspired by Jakub Antalík's [Distortion Waves](https://libraries.dev/waves), where a tap sends a wave across the card to bring in the next state. This takes the same starting point, the thing you tapped, and carries the next screen out of it inside a bubble.
