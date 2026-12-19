@@ -11,7 +11,7 @@
   :root { --g: max(clamp(20px,3.4vw,52px), env(safe-area-inset-left,0px)); --ink: #141518; --muted: #6b6f78; --soft: #9a9ea7; --line: #e6e7eb; --blue: #3d5afe; --tint: #f5f6f8;
     --display: "Funnel Display", ui-sans-serif, system-ui, sans-serif; --sans: "Funnel Sans", ui-sans-serif, system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
     --ink-2: #6f685d; --ink-3: #a8a196; --tile: #f1ede4; --vellum: #fffdf8; --rubric: #c23a2b; --gold: #f0c75e; --cline: rgba(26,22,18,.09);
-    --lodge: url(./img/lodge.webp); --night: url(./img/night.webp); --spring: cubic-bezier(.3,1.4,.5,1); color-scheme: light; }
+    --lodge: url(./img/lodge.webp); --night: url(./img/night.webp); --press: cubic-bezier(.2,.8,.2,1); color-scheme: light; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body { background: #fff; color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -63,33 +63,35 @@
   .card { position: relative; width: 360px; height: 450px; border-radius: 32px; overflow: hidden; background: var(--vellum); color: var(--ink);
     font: 400 14px/1.4 Geist, Inter, sans-serif; letter-spacing: 0; transform-origin: 50% 50%; }
   .screen { position: absolute; inset: 0; background: var(--vellum); }
-  .card h3 { font: 600 32px/1 'Grenze Gotisch', Geist, serif; letter-spacing: -.01em; margin: 0; }
-  .card h3[tabindex]:focus, .card h3[tabindex]:focus-visible { outline: none; }
-  .sub { margin: 6px 0 0; color: var(--ink-2); }
-  .arch { position: absolute; left: 8px; right: 8px; top: 8px; height: 288px; border-radius: 172px 172px 24px 24px; background: #2b3f8f var(--lodge) 30% 50% / cover; }
-  button.arch { border: 0; padding: 0; cursor: pointer; transition: transform .15s var(--spring); }
+  .card h2 { font: 600 32px/1 'Grenze Gotisch', Geist, serif; letter-spacing: -.01em; margin: 0; }
+  .card h2 .r { color: var(--rubric); }
+  .card h2[tabindex]:focus, .card h2[tabindex]:focus-visible { outline: none; }
+  .sub { margin: 8px 0 0; color: var(--ink-2); }
+  .arch { position: absolute; left: 8px; right: 8px; top: 8px; height: 288px; border-radius: 24px; box-shadow: inset 0 0 0 1px rgba(26,22,18,.08); background: #2b3f8f var(--lodge) 30% 50% / cover; }
+  button.arch { border: 0; padding: 0; cursor: pointer; transition: transform .15s var(--press); }
   button.arch:active { transform: scale(.985); }
   button.arch:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .count { position: absolute; left: 12px; bottom: 12px; height: 26px; padding: 0 10px; border-radius: 13px; display: flex; align-items: center; gap: 6px;
+  .count { position: absolute; left: 12px; bottom: 12px; height: 28px; padding: 0 10px; border-radius: 14px; display: flex; align-items: center; gap: 6px;
     background: rgba(26,22,18,.44); color: var(--vellum); font: 500 12px/1 Geist, sans-serif; backdrop-filter: blur(8px); }
-  .meta { position: absolute; left: 24px; right: 24px; top: 318px; }
-  .head { position: absolute; left: 24px; right: 64px; top: 28px; }
+  .meta { position: absolute; left: 24px; right: 24px; top: 320px; }
+  .head { position: absolute; left: 24px; right: 64px; top: 24px; }
   .act { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px; }
-  .btn { height: 44px; padding: 0 20px; border-radius: 22px; background: var(--ink); color: var(--vellum); font: 500 15px/1 Geist, sans-serif; display: flex; align-items: center; transition: transform .15s var(--spring); }
+  .btn { height: 44px; padding: 0 20px; border-radius: 22px; background: var(--ink); color: var(--vellum); font: 500 15px/1 Geist, sans-serif; display: flex; align-items: center; transition: transform .15s var(--press); }
   .btn:active { transform: scale(.96); }
   .btn:focus-visible, .ib:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .ib { position: absolute; right: 16px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: var(--tile); color: var(--ink-2); display: grid; place-items: center; }
-  .big { position: absolute; left: 24px; top: 150px; }
+  .ib::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; } /* 44px touch target on a 36px button */
+  .big { position: absolute; left: 24px; top: 152px; }
   .big b { display: block; font: 500 72px/1 Geist, sans-serif; letter-spacing: -.045em; margin-left: -3px; }
-  .big span { display: block; color: var(--ink-2); margin-top: 10px; }
-  .pay { position: absolute; left: 24px; right: 24px; top: 300px; display: flex; align-items: center; gap: 10px; padding-top: 16px; border-top: 1px solid var(--cline); }
+  .big span { display: block; color: var(--ink-2); margin-top: 8px; }
+  .pay { position: absolute; left: 24px; right: 24px; top: 288px; display: flex; align-items: center; gap: 12px; }
   .chip { width: 30px; height: 20px; border-radius: 4px; background: var(--ink); position: relative; flex: none; }
   .chip::after { content: ''; position: absolute; left: 5px; top: 6px; width: 7px; height: 6px; border-radius: 1.5px; background: #c9a95e; }
   .full { position: absolute; inset: 0; background: #2b3f8f var(--lodge) 28% 50% / cover; }
   .full.night { background-image: var(--night); background-position: 22% 50%; }
-  .full::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,12,30,0) 50%, rgba(12,12,30,.55) 78%, rgba(12,12,30,.82) 100%); }
+  .full::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,12,30,0) 44%, rgba(12,12,30,.03) 51%, rgba(12,12,30,.1) 58%, rgba(12,12,30,.22) 65%, rgba(12,12,30,.38) 72%, rgba(12,12,30,.55) 80%, rgba(12,12,30,.7) 89%, rgba(12,12,30,.82) 100%); }
   .cap { position: absolute; left: 24px; bottom: 24px; color: var(--vellum); }
-  .cap h3 .r { color: var(--gold); }
+  .cap h2 .r { color: var(--gold); }
   .cap .sub { color: rgba(255,253,248,.72); }
   .on-dark .btn { background: var(--vellum); color: var(--ink); }
   .on-dark .ib { background: rgba(20,16,10,.34); color: var(--vellum); backdrop-filter: blur(8px); }
@@ -117,19 +119,19 @@
   const CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#a3a3a3"><path d="m9 18 6-6-6-6"/></svg>';
   const SCREENS = {
     listing: `<button class="arch" data-go="photo" aria-label="Open the photos of River lodge: a painted stone lodge with a red roof above a winding river, a gold sky"><span class="count num">${PICS}6</span></button>
-      <div class="meta"><h3><span class="r">R</span>iver lodge</h3><p class="sub num">Dec 18 to 20 · $180 a night</p></div>
+      <div class="meta"><h2><span class="r">R</span>iver lodge</h2><p class="sub num">Dec 18 to 20 · $180 a night</p></div>
       <div class="act"><button class="btn" data-go="review">Reserve</button></div>`,
     photo: `<div class="full" role="img" aria-label="River lodge, full size: a painted stone lodge above a winding river, sheep in the meadow, a castle on the far hill under a gold sky"></div>
-      <div class="cap"><h3><span class="r">R</span>iver lodge</h3><p class="sub num">Photo 1 of 6</p></div>
+      <div class="cap"><h2><span class="r">R</span>iver lodge</h2><p class="sub num">Photo 1 of 6</p></div>
       <button class="ib" data-go="listing" aria-label="Close the photos">${X}</button>
       <div class="act"><button class="btn" data-go="review">Reserve</button></div>`,
-    review: `<div class="head"><h3><span class="r">R</span>eview and pay</h3><p class="sub num">River lodge · Dec 18 to 20</p></div>
+    review: `<div class="head"><h2><span class="r">R</span>eview and pay</h2><p class="sub num">River lodge · Dec 18 to 20</p></div>
       <button class="ib" data-go="listing" aria-label="Back to the listing">${X}</button>
       <div class="big num"><b>$400</b><span>2 nights and cleaning</span></div>
       <div class="pay"><i class="chip" aria-hidden="true"></i><span class="num">Card ending 1182</span></div>
       <div class="act"><button class="btn" data-go="booked">Confirm and pay</button></div>`,
     booked: `<div class="full night" role="img" aria-label="The same lodge at night, its windows lit, under a deep blue sky of gold stars and a crescent moon"></div>
-      <div class="cap"><h3><span class="r">Y</span>ou're booked</h3><p class="sub num">Check in Fri, 3:00</p></div>
+      <div class="cap"><h2><span class="r">Y</span>ou're booked</h2><p class="sub num">Check in Fri, 3:00</p></div>
       <div class="act"><button class="btn" data-go="listing">Done</button></div>`,
   };
 
@@ -146,7 +148,7 @@
     next.innerHTML = SCREENS[b.dataset.go]; next.classList.toggle('on-dark', dark);
         await lens.reveal(b);
     base.innerHTML = next.innerHTML; base.classList.toggle('on-dark', dark); lens.reset(); next.innerHTML = '';
-    if (kept) { const h = base.querySelector('h3'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    if (kept) { const h = base.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
   card.addEventListener('click', (e) => go(e.target.closest('[data-go]')));
 

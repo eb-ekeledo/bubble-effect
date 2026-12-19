@@ -160,9 +160,12 @@ export class BubbleLens {
     this.filterURL = `url(#${id})`;
     this.lens.style.filter = 'none';
 
-    const W = () => root.clientWidth, H = () => root.clientHeight;
+    // the box is measured here, on resize and at the start of each bubble, never inside the animation frame
+    let w = 0, h = 0;
+    const W = () => w, H = () => h;
     this.W = W; this.H = H;
-    const size = () => Object.assign(detail.style, { width: W() + 'px', height: H() + 'px' });
+    const size = () => { w = root.clientWidth; h = root.clientHeight; Object.assign(detail.style, { width: w + 'px', height: h + 'px' }); };
+    this._measure = size;
     size();
     if (typeof ResizeObserver === 'function') { this.ro = new ResizeObserver(size); this.ro.observe(root); }
     this.x = new Spring(W() / 2, this.o.follow); this.y = new Spring(H() / 2, this.o.follow);
@@ -216,6 +219,7 @@ export class BubbleLens {
 
   /* dive into a target (an element in the detail layer or the box, or {x, y, w, h}) */
   open(target) {
+    this._measure();
     const t = this._rect(target), W = this.W(), H = this.H();
     if (this.state === 'idle') { const c = { x: t.x + t.w / 2, y: t.y + t.h / 2 }; this.x.jump(c.x); this.y.jump(c.y); }
     const z0 = this._z ?? this.o.zoom, cx = this.x.value, cy = this.y.value;
@@ -233,6 +237,7 @@ export class BubbleLens {
   /* blow a bubble out of a point (an element's centre, or {x, y} in box px) with the detail layer inside it:
      the next screen, magnified a little while the bubble is small, at exactly 1:1 when it lands */
   reveal(from) {
+    this._measure();
     const W = this.W(), H = this.H();
     let p = from, r0 = 14;
     if (from instanceof Element) { const t = this._rect(from); p = { x: t.x + t.w / 2, y: t.y + t.h / 2 }; r0 = Math.max(10, Math.min(t.w, t.h) / 2 - 6); }
